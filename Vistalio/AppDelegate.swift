@@ -54,6 +54,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         UIApplication.shared.mainViewController?.addNotification(text: text, secondaryText: secondaryText, mission: mission, onTapped: onTapped)
     }
     
+    func addNotification(text: String, secondaryText: String? = nil, image: UIImage, onTapped: (() -> ())? = nil) {
+        UIApplication.shared.mainViewController?.addNotification(text: text, secondaryText: secondaryText, image: image, onTapped: onTapped)
+    }
+    
     func openTemplate(id: Int) {
         if let template = MissionsHolder.shared.templates.filter({ $0.id == id }).first {
             let sb = UIStoryboard(name: "Missions", bundle: nil)
@@ -65,6 +69,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             }
         } else {
             MissionsHolder.shared.openTemplateId = id
+        }
+    }
+    
+    func openAchievements() {
+        if let mainVC = UIApplication.shared.mainViewController {
+            mainVC.dismiss(animated: false)
+//            mainVC.switchTab(tabIndex: 3, toRoot: true)
+            
+            let sb = UIStoryboard(name: "Me", bundle: nil)
+            let vc = sb.instantiateViewController(withIdentifier: "AchievementsVC")
+            UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
         }
     }
 }

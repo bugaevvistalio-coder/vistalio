@@ -14,6 +14,7 @@ let notificationsTimeUnit: Calendar.Component = .hour
 class MissionsHolder {
     
     static let shared = MissionsHolder()
+    private init() {}
     
     private(set) var templates = [MissionTemplate]()
     var openTemplateId: Int?
@@ -25,6 +26,7 @@ class MissionsHolder {
         }
         if let mission = mission {
             onCreated(mission)
+            AchievementsHolder.shared.onMissionCreated()
         }
     }
     
@@ -107,8 +109,8 @@ class MissionsHolder {
             }
         }
     }
-
-    func openNextBlocks() {
+    
+    func fetchBlocksWithPendingNotifications() -> [StepsBlock] {
         var blocks = [StepsBlock]()
         CoreDataStack.shared.performAndWait { context in
             let blocksRequest = StepsBlock.blockFetchRequest()
@@ -119,7 +121,11 @@ class MissionsHolder {
                 print("Failed to retrive missions and folders")
             }
         }
-        
+        return blocks
+    }
+
+    func openNextBlocks() {
+        let blocks = fetchBlocksWithPendingNotifications()
         let calendar = Calendar.current
         blocks.forEach {
             print("Check block period")
@@ -164,9 +170,64 @@ class MissionsHolder {
         return nil
     }
     
+    func getMissions(templateId: Int) -> [Mission] {
+        let missionsRequest = Mission.missionFetchRequest()
+        missionsRequest.predicate = NSPredicate(format: "templateId == %d", templateId)
+        do {
+            return try CoreDataStack.shared.context.fetch(missionsRequest)
+        } catch {
+            print("Failed to retrive missions and folders")
+        }
+        return []
+    }
+    
+    func getImplementedSteps(templateId: Int?) -> [ImplementedStep] {
+        let request = ImplementedStep.implementedStepFetchRequest()
+        if let templateId = templateId {
+            request.predicate = NSPredicate(format: "step.block.mission.templateId == %d", templateId)
+        }
+        do {
+            return try CoreDataStack.shared.context.fetch(request)
+        } catch {
+            print("Failed to retrive missions and folders")
+        }
+        return [ImplementedStep]()
+    }
+    
+    var notesWithPhotoVideoCount: Int {
+        return getNotesCount(predicate: "ANY images.byUser == YES")
+    }
+    
+    var notesWithEmotionsCount: Int {
+        return getNotesCount(predicate: "emotions.@count > 0")
+    }
+    
+    var notesWithGeoCount: Int {
+        return getNotesCount(predicate: "location != nil")
+    }
+    
+    var notesWithTextCount: Int {
+        return getNotesCount(predicate: "byUser == YES AND ((name != nil AND name != %@) OR (text != nil AND text != %@))")
+    }
+    
+    func getNotesCount(predicate: String) -> Int {
+        var count = 0
+        CoreDataStack.shared.performAndWait { context in
+            let request = MissionNote.noteFetchRequest()
+            request.predicate = NSPredicate(format: predicate)
+            
+            do {
+                count = try context.count(for: request)
+            } catch {
+                print("Failed to count emotions")
+            }
+        }
+        return count
+    }
+    
     func getNotifications() -> [AppNotification] {
         let request = AppNotification.appNotificationFetchRequest()
-        request.predicate = NSPredicate(format: "mission.archivedAt == nil")
+        request.predicate = NSPredicate(format: "mission == nil OR mission.archivedAt == nil")
         request.sortDescriptors = [NSSortDescriptor(key: "date", ascending: false)]
         do {
             return try CoreDataStack.shared.context.fetch(request)
@@ -176,93 +237,10 @@ class MissionsHolder {
         return [AppNotification]()
     }
     
-//    func scheduleReminderNotificationOnStepImplemented(mission: Mission, date: Date = Date()) {
-//        let mission = CoreDataStack.shared.context.object(with: mission.objectID) as! Mission
-//        print("Reminder \(mission.reminderNotificationRequestId), \(mission.reminders?.count ?? 0)")
-//        guard let reminders = mission.remindersSorted, reminders.count > 0, let requestId = mission.reminderNotificationRequestId else {
-//            return
-//        }
-//        let lastNotificationId = mission.reminderNotificationId
-//        
-//        UNUserNotificationCenter.current().getPendingNotificationRequests { requests in
-//            
-//            var reminder: Reminder?
-//            
-//            if let _ = requests.first(where: { $0.identifier == requestId }) {
-//                reminder = reminders.first { $0.id == lastNotificationId }
-//            } else {
-//                reminder = reminders.first { $0.id > lastNotificationId } ?? reminders.first
-//            }
-//            
-//            if let reminder = reminder {
-//                DispatchQueue.main.async {
-//                    self.scheduleNotification(isEmotion: false, mission: mission, startDate: date, reminder: reminder, requestId: requestId)
-//                }
-//            }
-//        }
-//    }
-    
-//    func scheduleEmotionNotifications(implementedStep: ImplementedStep) {
-//        let mission = CoreDataStack.shared.context.object(with: implementedStep.step.block.mission.objectID) as! Mission
-////        let mission = implementedStep.step.block.mission
-//        if let reminders = mission.emotionRemindersSorted, !reminders.isEmpty, let requestId = mission.emotionReminderNotificationRequestId {
-//            print("Schedule emotion, last reminder at \(mission.lastEmotionReminderAt)")
-//            if mission.lastEmotionReminderAt == nil || mission.lastEmotionReminderAt! < Date() {
-//                let startDate = mission.lastEmotionDate ?? mission.creationDate!
-//                var reminder: Reminder?
-//                
-//                if mission.lastEmotionReminderAt == nil {
-//                    reminder = reminders.first { $0.id == mission.emotionReminderNotificationId } ?? reminders.first!
-//                } else {
-//                    reminder = reminders.first { $0.id > mission.emotionReminderNotificationId } ?? reminders.first!
-//                }
-//                
-//                self.scheduleNotification(isEmotion: true, mission: mission, startDate: startDate, reminder: reminder!, requestId: requestId, delay: 30)
-//            }
-//        }
-//    }
-    
-//    func rescheduleEmotionNotifications(mission: Mission) {
-//        if let lastDate = mission.lastEmotionReminderAt {
-//            print("Reschedule emotions, last date is \(lastDate), \(lastDate <= Date())")
-//        } else {
-//            print("Reschedule emotions, last date is nil")
-//        }
-//        if let reminders = mission.emotionRemindersSorted, !reminders.isEmpty, let requestId = mission.emotionReminderNotificationRequestId, let lastDate = mission.lastEmotionReminderAt {
-//            print("Reschedule will be done")
-//            
-//            UNUserNotificationCenter.current().getPendingNotificationRequests { requests in
-//                if requests.first(where: { $0.identifier == mission.emotionReminderNotificationRequestId }) == nil {
-//                    let reminder = reminders.first { $0.id > mission.emotionReminderNotificationId } ?? reminders.first!
-//                    DispatchQueue.main.async {
-//                        self.scheduleNotification(isEmotion: true, mission: mission, startDate: lastDate, reminder: reminder, requestId: requestId)
-//                    }
-//                }
-//            }
-//        }
-//    }
-    
-//    func scheduleReminders() {
-//        
-//        let missionsRequest = Mission.missionFetchRequest()
-//        missionsRequest.predicate = NSPredicate(format: "(lastReminderAt != nil OR lastEmotionReminderAt != nil) AND archivedAt == nil")
-//        let missions = (try? CoreDataStack.shared.context.fetch(missionsRequest)) ?? []
-//
-//        print("Scheduled? Missions count \(missions.count)")
-//        let now = Date()
-//        
-//        missions.forEach {
-//            if let lastReminderAt = $0.lastReminderAt, lastReminderAt < now {
-//                scheduleReminderNotificationOnStepImplemented(mission: $0, date: $0.lastReminderAt!)
-//                removeEmotionNotification(mission: $0)
-//            } else if let lastReminderAt = $0.lastEmotionReminderAt, lastReminderAt < now {
-//                rescheduleEmotionNotifications(mission: $0)
-//            }
-//        }
-//    }
-    
     func scheduleReminders(mission: Mission) {
-        let implementedCount = mission.addedSteps.flatMap { $0.implementedSteps?.allObjects ?? [] }.count
+        let implemeted = mission.addedSteps.flatMap { $0.implementedSteps?.allObjects ?? [] }.map { $0 as! ImplementedStep }
+        var date = implemeted.max { $0.actionDate < $1.actionDate }?.actionDate ?? mission.creationDate!
+        
         let groups =  mission.reminderGroups?.allObjects.map { $0 as! RemindersGroup } ?? []
         for g in groups {
             if let reminders = g.remindersSorted {
@@ -274,20 +252,17 @@ class MissionsHolder {
                         if !g.isEmotionReminder {
                             reminder = reminders.first { $0.id == g.lastReminderId }
                         }
-                    } else if !g.isEmotionReminder || implementedCount > 0 {
+                    } else if !g.isEmotionReminder || implemeted.count > 0 {
                         reminder = reminders.first { $0.id > g.lastReminderId } ?? reminders.first
                     }
                     
                     if let reminder = reminder {
-                        var date: Date
                         if g.isEmotionReminder {
                             date = mission.lastEmotionDate ?? mission.creationDate!
                             print("Schedule emotion, date is \(date)")
-                        } else {
-                            date = Date()
                         }
                         DispatchQueue.main.async {
-                            self.scheduleNotification(group: g, startDate: date, reminder: reminder, requestId: g.notificationRequestId, implementedCount: implementedCount)
+                            self.scheduleNotification(group: g, startDate: date, reminder: reminder, requestId: g.notificationRequestId, implementedCount: implemeted.count)
                         }
                     }
                 }
@@ -296,6 +271,9 @@ class MissionsHolder {
     }
     
     private func scheduleNotification(group: RemindersGroup, startDate: Date, reminder: Reminder, requestId: String, implementedCount: Int) {
+        if !NotificationSettingsStorage.filters.missedStepsAndInactivity {
+            return
+        }
         let calendar = Calendar.current
         var triggerDate = calendar.date(byAdding: notificationsTimeUnit, value: Int(group.reminderDays), to: startDate)!
         
@@ -318,7 +296,6 @@ class MissionsHolder {
         
         CoreDataStack.shared.performAndWait { context in
             group.lastReminderId = reminder.id
-            group.lastScheduledAt = triggerDate
         }
     }
     
@@ -326,19 +303,7 @@ class MissionsHolder {
         let m = CoreDataStack.shared.context.object(with: mission.objectID) as! Mission
         if let group = m.reminderGroups?.allObjects.map({ $0 as! RemindersGroup }).filter({ $0.isEmotionReminder }).first {
             removeScheduledNotifications([group.notificationRequestId])
-            CoreDataStack.shared.performAndWait { context in
-                group.lastScheduledAt = nil
-                print("Schedule cleared emotion reminder")
-            }
         }
-//        if let requestId = m.emotionReminderNotificationRequestId, m.lastEmotionReminderAt != nil {
-//            removeScheduledNotifications([requestId])
-//            CoreDataStack.shared.performAndWait { context in
-////                let m = context.object(with: mission.objectID) as! Mission
-//                m.lastEmotionReminderAt = nil
-//                print("Schedule cleared emotion reminder")
-//            }
-//        }
     }
     
     func rescheduleStepsDailyNotifications() {
@@ -355,5 +320,43 @@ class MissionsHolder {
                 }
             }
         }
+    }
+    
+    func addOrRemoveStepsDailyNotifications(remove: Bool) {
+        var toRemove = [String]()
+        CoreDataStack.shared.performAndWait { context in
+            let request = MissionStep.stepFetchRequest()
+            request.predicate = NSPredicate(format: "time != nil AND addedDate != nil AND block.mission.archivedAt == nil")
+            do {
+                let steps = try context.fetch(request)
+                steps.forEach {
+                    if remove {
+                        toRemove.append($0.notificationId!)
+                        $0.dailyNotificationScheduled = false
+                        $0.notificationId = nil
+                    } else if let time = $0.formattedTime {
+                        $0.scheduleDailyNotifications(time: time)
+                    }
+                }
+            } catch {
+                print("Failed to retrive missions and folders")
+            }
+        }
+        removeScheduledNotifications(toRemove)
+    }
+    
+    func removeReminderNotifications() {
+        var reminderGroups = [RemindersGroup]()
+        CoreDataStack.shared.performAndWait { context in
+            let request = RemindersGroup.remindersGroupFetchRequest()
+            request.predicate = NSPredicate(format: "mission.archivedAt == nil")
+            do {
+                reminderGroups = try context.fetch(request)
+            } catch {
+                print("Failed to retrive missions and folders")
+            }
+        }
+        let notificationsToRemove = reminderGroups.map { $0.notificationRequestId }
+        removeScheduledNotifications(notificationsToRemove)
     }
 }

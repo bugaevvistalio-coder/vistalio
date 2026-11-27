@@ -76,6 +76,17 @@ class NotificationView: UIView {
         }
     }
     
+    var image: UIImage? {
+        didSet {
+            if let image = image {
+                imageWidth.constant = 48
+                imageHeight.constant = 48
+                imageView.contentMode = .scaleAspectFill
+                imageView.image = image
+            }
+        }
+    }
+    
     @objc func handlePan(_ gesture: UIPanGestureRecognizer) {
         let screenWidth = UIScreen.main.bounds.width
         

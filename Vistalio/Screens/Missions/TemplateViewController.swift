@@ -206,6 +206,7 @@ class TemplateViewController: UIViewController {
         
         NotificationCenter.default.post(name: .missionUpdated, object: nil)
         if let mission = mission {
+            AchievementsHolder.shared.onMissionCreated()
             MissionsHolder.shared.scheduleReminders(mission: mission)
             dismissAndOpenMission(mission, justCreated: true)
         }

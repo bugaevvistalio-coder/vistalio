@@ -74,6 +74,7 @@ class CoreDataStack {
             do {
                 try context.save()
                 result = true
+                print("Saved!")
             } catch {
                 let nserror = error as NSError
                 print("Unresolved error \(nserror), \(nserror.userInfo)")

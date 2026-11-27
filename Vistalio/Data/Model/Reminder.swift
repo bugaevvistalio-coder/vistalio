@@ -20,7 +20,6 @@ extension RemindersGroup {
     }
     
     @NSManaged public var isEmotionReminder: Bool
-    @NSManaged public var lastScheduledAt: Date?
     @NSManaged public var reminderDays: Int16
     @NSManaged public var lastReminderId: Int16
     @NSManaged public var notificationRequestId: String

@@ -343,6 +343,9 @@ extension UIViewController {
                 checked = true
                 if step.block.mission.templateId > 0 {
                     step.onImplemented(implementedStep: implemented)
+                    DispatchQueue.main.async {
+                        AchievementsHolder.shared.onStepImplemented(mission: step.block.mission)
+                    }
                 }
             }
         }

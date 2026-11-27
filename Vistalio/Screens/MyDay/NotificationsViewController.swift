@@ -43,18 +43,16 @@ class NotificationsViewController: UIViewController {
         
         var notifications = todayNotifications
         notifications.append(contentsOf: earlierNotifications)
-        DispatchQueue.global().async {
-            CoreDataStack.shared.performAndWait { context in
-                notifications.forEach {
-                    if !$0.isRead {
-                        $0.isRead = true
-                    }
+        
+        CoreDataStack.shared.performAndWait { context in
+            notifications.forEach {
+                if !$0.isRead {
+                    $0.isRead = true
                 }
             }
-            DispatchQueue.main.async {
-                NotificationCenter.default.post(name: .notificationsUpdated, object: nil)
-            }
         }
+        
+        NotificationCenter.default.post(name: .notificationsUpdated, object: nil)
     }
     
     private func updateNotifications() {
@@ -148,6 +146,8 @@ extension NotificationsViewController: UITableViewDataSource, UITableViewDelegat
         let n = notifications[indexPath.row]
         if let mission = n.mission {
             openMission(mission, recommendedExpanded: true)
+        } else if let achievement = n.achievement {
+            (UIApplication.shared.delegate as! AppDelegate).openAchievements()
         }
     }
 }

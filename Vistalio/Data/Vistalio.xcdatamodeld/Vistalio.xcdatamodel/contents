@@ -6,6 +6,7 @@
         <attribute name="notificationType" attributeType="String"/>
         <attribute name="text" optional="YES" attributeType="String"/>
         <attribute name="title" optional="YES" attributeType="String"/>
+        <relationship name="achievement" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="UserAchievement" inverseName="notifications" inverseEntity="UserAchievement"/>
         <relationship name="mission" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Mission" inverseName="notifications" inverseEntity="Mission"/>
     </entity>
     <entity name="Cover" representedClassName="Cover" syncable="YES">
@@ -24,6 +25,7 @@
         <attribute name="templateId" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
     </entity>
     <entity name="ImplementedStep" representedClassName="ImplementedStep" syncable="YES">
+        <attribute name="actionDate" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="date" attributeType="String"/>
         <relationship name="step" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="MissionStep" inverseName="implementedSteps" inverseEntity="MissionStep"/>
     </entity>
@@ -70,6 +72,7 @@
         <relationship name="note" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="MissionNote" inverseName="emotions" inverseEntity="MissionNote"/>
     </entity>
     <entity name="MissionNoteImage" representedClassName="MissionNoteImage" syncable="YES">
+        <attribute name="byUser" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
         <attribute name="date" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="path" optional="YES" attributeType="String"/>
         <relationship name="note" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="MissionNote" inverseName="images" inverseEntity="MissionNote"/>
@@ -111,7 +114,6 @@
     <entity name="RemindersGroup" representedClassName="RemindersGroup" syncable="YES">
         <attribute name="isEmotionReminder" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
         <attribute name="lastReminderId" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
-        <attribute name="lastScheduledAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="notificationRequestId" attributeType="String"/>
         <attribute name="reminderDays" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
         <relationship name="mission" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Mission" inverseName="reminderGroups" inverseEntity="Mission"/>
@@ -151,5 +153,10 @@
         <relationship name="mission" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Mission" inverseName="blocks" inverseEntity="Mission"/>
         <relationship name="movedSteps" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="MissionStep" inverseName="originalBlock" inverseEntity="MissionStep"/>
         <relationship name="steps" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="MissionStep" inverseName="block" inverseEntity="MissionStep"/>
+    </entity>
+    <entity name="UserAchievement" representedClassName="UserAchievement" syncable="YES">
+        <attribute name="date" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="notifications" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="AppNotification" inverseName="achievement" inverseEntity="AppNotification"/>
     </entity>
 </model>

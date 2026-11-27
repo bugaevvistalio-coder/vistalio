@@ -116,6 +116,7 @@ public class MissionNoteImage: NSManagedObject {
             image.date = Date()
             image.path = media.path ?? media.image?.saveToDocuments(directory: note.step!.block.mission.name)
             image.note = note
+            image.byUser = true
             print("Media saved \(image.path ?? "")")
             return image
         }
@@ -131,6 +132,7 @@ extension MissionNoteImage {
 
     @NSManaged public var date: Date
     @NSManaged public var path: String?
+    @NSManaged public var byUser: Bool
     @NSManaged public var note: MissionNote
     
     public override func prepareForDeletion() {

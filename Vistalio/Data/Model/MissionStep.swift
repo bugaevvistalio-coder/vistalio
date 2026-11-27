@@ -202,7 +202,9 @@ extension StepsBlock {
             let nextBlockDate = Calendar.current.date(byAdding: blocksTimeUnit, value: Int(periodDays), to: recommendedAt!)!
             if nextBlockDate <= Date() {
                 if let next = unlockNextBlock(date: nextBlockDate) {
-                    addNotification(title: next.notificationTitle ?? mission.name ?? "", body: next.notificationBody ?? "Открылись новые шаги", notificationId: UUID().uuidString)
+                    if NotificationSettingsStorage.filters.newStepsAndMissions {
+                        addNotification(title: next.notificationTitle ?? mission.name ?? "", body: next.notificationBody ?? "Открылись новые шаги", notificationId: UUID().uuidString)
+                    }
                 }
             } else {
                 checkPeriod = true
@@ -241,6 +243,8 @@ extension StepsBlock {
                 }
             }
         }
+        
+        AchievementsHolder.shared.onStepImplemented(mission: mission)
         
         NotificationCenter.default.post(name: .stepUpdated, object: nil)
         return nextStep
@@ -372,11 +376,14 @@ extension StepsBlock {
         }
     }
     
-    func scheduleAppearNotification() {
+    func scheduleAppearNotification(ignoreSetting: Bool = false) {
         guard let recommendedAt = recommendedAt else {
             return
         }
         if mission.archivedAt != nil {
+            return
+        }
+        if !ignoreSetting && !NotificationSettingsStorage.filters.newStepsAndMissions {
             return
         }
         let notificationId = self.notificationId ?? UUID().uuidString
@@ -1026,6 +1033,9 @@ extension MissionStep {
     }
     
     func onNoteAdded(from vc: UIViewController?) {
+        
+        AchievementsHolder.shared.onNote()
+        
         if id < 0 {
             return
         }
@@ -1076,8 +1086,7 @@ extension MissionStep {
         if let lastBlock = block.mission.lastOpenedBlock, lastBlock.nextAppears == NextBlockAppearRule.onAllMissionStepsDone.rawValue {
             lastBlock.mission.checkAllStepsDone()
         }
-
-        MissionsHolder.shared.scheduleReminders(mission: block.mission)
+        MissionsHolder.shared.scheduleReminders(mission: self.block.mission)
     }
     
     func delete(withNotes: Bool) {
@@ -1237,6 +1246,7 @@ extension ImplementedStep {
     }
     
     @NSManaged public var date: String
+    @NSManaged public var actionDate: Date
     @NSManaged public var step: MissionStep
     
     @discardableResult
@@ -1245,6 +1255,7 @@ extension ImplementedStep {
         
         let item =  ImplementedStep(entity: entityDescription, insertInto: context)
         item.date = date.toDateString
+        item.actionDate = Date()
         item.step = step
         
         return item

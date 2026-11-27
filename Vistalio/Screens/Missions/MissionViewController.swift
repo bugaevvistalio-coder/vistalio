@@ -299,11 +299,8 @@ class MissionViewController: UIViewController {
         
         noRecommendedStepsView.isHidden = false
         noRecommendedStepsView.isUserInteractionEnabled = false
-        
-        let needsArtefact = currentBlock?.nextAppears == NextBlockAppearRule.onAnyBlockStepArtefacts.rawValue
-        let artefatcts = currentBlock?.artefactsArray ?? []
-        
-        let hasNextBlocks = mission.allBlocks.contains { $0.recommendedAt == nil }
+
+        let hasNextBlocks = mission.allBlocks.contains { $0.recommendedAt == nil && !$0.isSpecialBlock }
         if hasNextBlocks {
             noRecommendedStepsLabel.textColor = .textGrey60
             

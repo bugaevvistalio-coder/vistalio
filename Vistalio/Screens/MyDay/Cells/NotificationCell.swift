@@ -25,6 +25,12 @@ class NotificationCell: UITableViewCell {
                 if oldValue?.mission?.photoPath != mission.photoPath || oldValue?.mission?.category != mission.category {
                     notificationImageView.displayMissionCover(mission: mission)
                 }
+            } else if let achievement = notification.achievement {
+                if let imageName = AchievementsHolder.shared.getAchievement(id: Int(achievement.id))?.imageName {
+                    notificationImageView.image = UIImage(named: imageName)
+                } else {
+                    notificationImageView.image = nil
+                }
             }
             
             let df = DateFormatter()

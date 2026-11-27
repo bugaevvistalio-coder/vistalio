@@ -15,6 +15,11 @@
 		C30C868A303DFA7300297A4D /* MapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C30C8689303DFA6F00297A4D /* MapViewController.swift */; };
 		C3100B56302A3771003CFF35 /* PlayerControlsView.xib in Resources */ = {isa = PBXBuildFile; fileRef = C3100B55302A3771003CFF35 /* PlayerControlsView.xib */; };
 		C3100B58302A37BA003CFF35 /* PlayerControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3100B57302A37B7003CFF35 /* PlayerControlsView.swift */; };
+		C3137D0930B55A25004493F7 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3137D0830B55A1F004493F7 /* SettingsViewController.swift */; };
+		C3137D0B30B55CB0004493F7 /* EmailSender.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3137D0A30B55CAC004493F7 /* EmailSender.swift */; };
+		C3137D0F30B5605C004493F7 /* NotificationSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3137D0E30B56054004493F7 /* NotificationSettingsViewController.swift */; };
+		C3137D1130B58FA5004493F7 /* NotificationSettingsStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3137D1030B58F9E004493F7 /* NotificationSettingsStorage.swift */; };
+		C3137D1330B9D684004493F7 /* AboutViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3137D1230B9D679004493F7 /* AboutViewController.swift */; };
 		C31593C6303222F300E2D18E /* NoteViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C31593C5303222F000E2D18E /* NoteViewController.swift */; };
 		C326BCEE309B593700976F3C /* SelectPlaceViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C326BCED309B592900976F3C /* SelectPlaceViewController.swift */; };
 		C332CFCB2F8FB4A6002ABF15 /* MyMissionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C332CFCA2F8FB4A0002ABF15 /* MyMissionsViewController.swift */; };
@@ -54,6 +59,10 @@
 		C3413E4830AC74C400F5F5C7 /* TimeInterval+Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3413E4730AC74C000F5F5C7 /* TimeInterval+Utils.swift */; };
 		C3413E4A30AC9C1F00F5F5C7 /* ApiKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3413E4930AC9C1D00F5F5C7 /* ApiKeys.swift */; };
 		C3413E4C30AD785000F5F5C7 /* achievements.json in Sources */ = {isa = PBXBuildFile; fileRef = C3413E4B30AD784900F5F5C7 /* achievements.json */; };
+		C3413E4E30ADB9FB00F5F5C7 /* Achievement.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3413E4D30ADB9F600F5F5C7 /* Achievement.swift */; };
+		C3413E5030ADBA5C00F5F5C7 /* AchievementsHolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3413E4F30ADBA5700F5F5C7 /* AchievementsHolder.swift */; };
+		C3413E5330AF056F00F5F5C7 /* MeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3413E5230AF056800F5F5C7 /* MeViewController.swift */; };
+		C3413E5430AF1DFC00F5F5C7 /* achievements.json in Resources */ = {isa = PBXBuildFile; fileRef = C3413E4B30AD784900F5F5C7 /* achievements.json */; };
 		C34472823019FA630034F2FA /* CreateNoteViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C34472813019FA5C0034F2FA /* CreateNoteViewController.swift */; };
 		C3447284301A1E150034F2FA /* EmotionsFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3447283301A1E0E0034F2FA /* EmotionsFlowView.swift */; };
 		C3447287301A1E830034F2FA /* EmotionView.xib in Resources */ = {isa = PBXBuildFile; fileRef = C3447286301A1E830034F2FA /* EmotionView.xib */; };
@@ -127,6 +136,8 @@
 		C3833B493073ADDA0072D302 /* SelectTimeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3833B483073ADD40072D302 /* SelectTimeViewController.swift */; };
 		C38757973041E673008D3FFD /* ImplementedStepViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C38757963041E667008D3FFD /* ImplementedStepViewController.swift */; };
 		C387579B304EAA81008D3FFD /* NotificationsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C387579A304EAA7D008D3FFD /* NotificationsPresenter.swift */; };
+		C397FA6030B01D5600EF6BF0 /* AchievementsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C397FA5F30B01D4100EF6BF0 /* AchievementsViewController.swift */; };
+		C397FA6230B051D300EF6BF0 /* AchievementViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C397FA6130B051CD00EF6BF0 /* AchievementViewController.swift */; };
 		C3AE55C52FD09D12007A5E41 /* CreateStepViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3AE55C42FD09D08007A5E41 /* CreateStepViewController.swift */; };
 		C3AE55C92FD1E8BF007A5E41 /* DropDownItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3AE55C82FD1E8B9007A5E41 /* DropDownItemView.swift */; };
 		C3AE55CB2FD1E8D3007A5E41 /* DropDownItemView.xib in Resources */ = {isa = PBXBuildFile; fileRef = C3AE55CA2FD1E8D3007A5E41 /* DropDownItemView.xib */; };
@@ -207,6 +218,11 @@
 		C30C8689303DFA6F00297A4D /* MapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapViewController.swift; sourceTree = "<group>"; };
 		C3100B55302A3771003CFF35 /* PlayerControlsView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PlayerControlsView.xib; sourceTree = "<group>"; };
 		C3100B57302A37B7003CFF35 /* PlayerControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControlsView.swift; sourceTree = "<group>"; };
+		C3137D0830B55A1F004493F7 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
+		C3137D0A30B55CAC004493F7 /* EmailSender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailSender.swift; sourceTree = "<group>"; };
+		C3137D0E30B56054004493F7 /* NotificationSettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsViewController.swift; sourceTree = "<group>"; };
+		C3137D1030B58F9E004493F7 /* NotificationSettingsStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsStorage.swift; sourceTree = "<group>"; };
+		C3137D1230B9D679004493F7 /* AboutViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutViewController.swift; sourceTree = "<group>"; };
 		C31593C5303222F000E2D18E /* NoteViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteViewController.swift; sourceTree = "<group>"; };
 		C326BCED309B592900976F3C /* SelectPlaceViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectPlaceViewController.swift; sourceTree = "<group>"; };
 		C332CFCA2F8FB4A0002ABF15 /* MyMissionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyMissionsViewController.swift; sourceTree = "<group>"; };
@@ -246,6 +262,9 @@
 		C3413E4730AC74C000F5F5C7 /* TimeInterval+Utils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TimeInterval+Utils.swift"; sourceTree = "<group>"; };
 		C3413E4930AC9C1D00F5F5C7 /* ApiKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApiKeys.swift; sourceTree = "<group>"; };
 		C3413E4B30AD784900F5F5C7 /* achievements.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = achievements.json; sourceTree = "<group>"; };
+		C3413E4D30ADB9F600F5F5C7 /* Achievement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Achievement.swift; sourceTree = "<group>"; };
+		C3413E4F30ADBA5700F5F5C7 /* AchievementsHolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsHolder.swift; sourceTree = "<group>"; };
+		C3413E5230AF056800F5F5C7 /* MeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeViewController.swift; sourceTree = "<group>"; };
 		C34472813019FA5C0034F2FA /* CreateNoteViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateNoteViewController.swift; sourceTree = "<group>"; };
 		C3447283301A1E0E0034F2FA /* EmotionsFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmotionsFlowView.swift; sourceTree = "<group>"; };
 		C3447286301A1E830034F2FA /* EmotionView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EmotionView.xib; sourceTree = "<group>"; };
@@ -284,7 +303,7 @@
 		C350235A302F61F0008DA96C /* WeekViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekViewCell.swift; sourceTree = "<group>"; };
 		C350235C302F61FA008DA96C /* WeekViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = WeekViewCell.xib; sourceTree = "<group>"; };
 		C35911D42F9F6C740015FDE6 /* UIStackView+Utils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIStackView+Utils.swift"; sourceTree = "<group>"; };
-		C35911D62F9F81750015FDE6 /* zombi_audio.mp3 */ = {isa = PBXFileReference; lastKnownFileType = file; path = zombi_audio.mp3; sourceTree = "<group>"; };
+		C35911D62F9F81750015FDE6 /* zombi_audio.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = zombi_audio.mp3; sourceTree = "<group>"; };
 		C365DF7B309C440500D1E369 /* LocationProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationProvider.swift; sourceTree = "<group>"; };
 		C365DF7D309F4D6C00D1E369 /* GeocodingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeocodingService.swift; sourceTree = "<group>"; };
 		C365DF8030A18CE700D1E369 /* AddressViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressViewController.swift; sourceTree = "<group>"; };
@@ -319,6 +338,8 @@
 		C3833B483073ADD40072D302 /* SelectTimeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectTimeViewController.swift; sourceTree = "<group>"; };
 		C38757963041E667008D3FFD /* ImplementedStepViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImplementedStepViewController.swift; sourceTree = "<group>"; };
 		C387579A304EAA7D008D3FFD /* NotificationsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsPresenter.swift; sourceTree = "<group>"; };
+		C397FA5F30B01D4100EF6BF0 /* AchievementsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsViewController.swift; sourceTree = "<group>"; };
+		C397FA6130B051CD00EF6BF0 /* AchievementViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementViewController.swift; sourceTree = "<group>"; };
 		C3AE55C42FD09D08007A5E41 /* CreateStepViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateStepViewController.swift; sourceTree = "<group>"; };
 		C3AE55C82FD1E8B9007A5E41 /* DropDownItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropDownItemView.swift; sourceTree = "<group>"; };
 		C3AE55CA2FD1E8D3007A5E41 /* DropDownItemView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DropDownItemView.xib; sourceTree = "<group>"; };
@@ -432,6 +453,25 @@
 			path = Map;
 			sourceTree = "<group>";
 		};
+		C3137D0C30B5603F004493F7 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				C3137D0830B55A1F004493F7 /* SettingsViewController.swift */,
+				C3137D1230B9D679004493F7 /* AboutViewController.swift */,
+				C3137D0E30B56054004493F7 /* NotificationSettingsViewController.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		C3137D0D30B56048004493F7 /* Achievements */ = {
+			isa = PBXGroup;
+			children = (
+				C397FA5F30B01D4100EF6BF0 /* AchievementsViewController.swift */,
+				C397FA6130B051CD00EF6BF0 /* AchievementViewController.swift */,
+			);
+			path = Achievements;
+			sourceTree = "<group>";
+		};
 		C33F22972F80127500EF2A81 /* Data */ = {
 			isa = PBXGroup;
 			children = (
@@ -439,6 +479,7 @@
 				C33F22952F8011EC00EF2A81 /* CoreDataStack.swift */,
 				C3502351302E301B008DA96C /* MediaHolder.swift */,
 				C33F22A92F8238C100EF2A81 /* MissionsHolder.swift */,
+				C3413E4F30ADBA5700F5F5C7 /* AchievementsHolder.swift */,
 				C33F22922F80104100EF2A81 /* Vistalio.xcdatamodeld */,
 			);
 			path = Data;
@@ -447,6 +488,7 @@
 		C33F22982F80128600EF2A81 /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				C3413E4D30ADB9F600F5F5C7 /* Achievement.swift */,
 				C3413E4930AC9C1D00F5F5C7 /* ApiKeys.swift */,
 				C333212B30515A1400230DCB /* AppNotification.swift */,
 				C3B7D71B2F9538FF00562DC2 /* Cover.swift */,
@@ -474,6 +516,8 @@
 				C3413E3D30AA1C7E00F5F5C7 /* AudioRecorder.swift */,
 				C3413E4330AC715300F5F5C7 /* AudioPlayer.swift */,
 				C3413E4130AB2A6800F5F5C7 /* AudioWaveformExtractor.swift */,
+				C3137D0A30B55CAC004493F7 /* EmailSender.swift */,
+				C3137D1030B58F9E004493F7 /* NotificationSettingsStorage.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -519,6 +563,16 @@
 				C3413E4530AC71DF00F5F5C7 /* AudioView.swift */,
 			);
 			path = Audio;
+			sourceTree = "<group>";
+		};
+		C3413E5130AF055F00F5F5C7 /* Me */ = {
+			isa = PBXGroup;
+			children = (
+				C3413E5230AF056800F5F5C7 /* MeViewController.swift */,
+				C3137D0D30B56048004493F7 /* Achievements */,
+				C3137D0C30B5603F004493F7 /* Settings */,
+			);
+			path = Me;
 			sourceTree = "<group>";
 		};
 		C3447285301A1E240034F2FA /* Emotions */ = {
@@ -605,6 +659,7 @@
 				C33F22A42F80250F00EF2A81 /* Common */,
 				C34665A52F783741008648C8 /* Missions */,
 				C30C8688303DF83100297A4D /* Map */,
+				C3413E5130AF055F00F5F5C7 /* Me */,
 				C30C867E30360EAB00297A4D /* MyDay */,
 				C37BB752300C9DAA006BE7EA /* Notes */,
 				C3CABD6C2FF83E980067CA73 /* Steps */,
@@ -935,6 +990,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C3413E5430AF1DFC00F5F5C7 /* achievements.json in Resources */,
 				C3BEABD72F9BC01100359CB6 /* mission_9.json in Resources */,
 				C3BEABD82F9BC01100359CB6 /* mission_10.json in Resources */,
 				C3BEABD92F9BC01100359CB6 /* mission_14.json in Resources */,
@@ -1075,22 +1131,26 @@
 				C37BB754300C9DBF006BE7EA /* MoveNoteViewController.swift in Sources */,
 				C3D34AE02FA1D9F0007E5CAF /* ImageScrollView.swift in Sources */,
 				C30C868030360EC300297A4D /* MyDayViewController.swift in Sources */,
+				C3137D0B30B55CB0004493F7 /* EmailSender.swift in Sources */,
 				C3447284301A1E150034F2FA /* EmotionsFlowView.swift in Sources */,
 				C3CF26EE2F7929120008718D /* CoverCell.swift in Sources */,
 				C3CABD682FF5B94F0067CA73 /* AddNoteView.swift in Sources */,
 				C35911D52F9F6C780015FDE6 /* UIStackView+Utils.swift in Sources */,
 				C3413E4630AC71E200F5F5C7 /* AudioView.swift in Sources */,
+				C397FA6230B051D300EF6BF0 /* AchievementViewController.swift in Sources */,
 				C344729B301BB8210034F2FA /* CreateNoteNavigationController.swift in Sources */,
 				C33F22962F8011F000EF2A81 /* CoreDataStack.swift in Sources */,
 				C3AE55C92FD1E8BF007A5E41 /* DropDownItemView.swift in Sources */,
 				C3CABD712FF84DED0067CA73 /* SelectEmotionViewController.swift in Sources */,
 				C33F22B52F83872100EF2A81 /* SegmentedControlTab.swift in Sources */,
 				C365DF7C309C440900D1E369 /* LocationProvider.swift in Sources */,
+				C3137D0930B55A25004493F7 /* SettingsViewController.swift in Sources */,
 				C3413E3C30A9E68800F5F5C7 /* RecordAudioViewController.swift in Sources */,
 				C3413E3E30AA1C8300F5F5C7 /* AudioRecorder.swift in Sources */,
 				C33F22A62F80251F00EF2A81 /* SelectActionViewController.swift in Sources */,
 				C33F22CA2F84C8B400EF2A81 /* MenuView.swift in Sources */,
 				C34665C02F783741008648C8 /* GrowingTextView.swift in Sources */,
+				C3137D1330B9D684004493F7 /* AboutViewController.swift in Sources */,
 				C3833B473073A9530072D302 /* EditTimeViewController.swift in Sources */,
 				C3413E4A30AC9C1F00F5F5C7 /* ApiKeys.swift in Sources */,
 				C33F22A32F80147300EF2A81 /* String+Utils.swift in Sources */,
@@ -1141,7 +1201,9 @@
 				C33F22B92F838A1200EF2A81 /* SegmentedControl.swift in Sources */,
 				C3B7D71A2F94A55400562DC2 /* CropImageViewController.swift in Sources */,
 				C37BB750300778D0006BE7EA /* NotePhotoCell.swift in Sources */,
+				C3413E5030ADBA5C00F5F5C7 /* AchievementsHolder.swift in Sources */,
 				C37BB759300CB79F006BE7EA /* NoteToStepCell.swift in Sources */,
+				C3137D0F30B5605C004493F7 /* NotificationSettingsViewController.swift in Sources */,
 				C33F22AA2F8238C600EF2A81 /* MissionsHolder.swift in Sources */,
 				C34665C42F783741008648C8 /* UITextField+Utils.swift in Sources */,
 				C3F47ECA2FA0BBB600F17AC8 /* AppsFlyerHelper.swift in Sources */,
@@ -1153,6 +1215,7 @@
 				C333212A3051553800230DCB /* NotificationCell.swift in Sources */,
 				C34665C52F783741008648C8 /* UIView+Utils.swift in Sources */,
 				C37BB744300559E1006BE7EA /* MediaHelper.swift in Sources */,
+				C3413E4E30ADB9FB00F5F5C7 /* Achievement.swift in Sources */,
 				C37BB74A3006B854006BE7EA /* NoteView.swift in Sources */,
 				C36B3D092F9884F100976790 /* EmotionCell.swift in Sources */,
 				C33F22942F80104100EF2A81 /* Vistalio.xcdatamodeld in Sources */,
@@ -1180,6 +1243,8 @@
 				C33F229E2F80134A00EF2A81 /* Mission.swift in Sources */,
 				C3F47EC52F9FCA1A00F17AC8 /* MissionStep.swift in Sources */,
 				C34665C92F783741008648C8 /* StyledNavigationController.swift in Sources */,
+				C3413E5330AF056F00F5F5C7 /* MeViewController.swift in Sources */,
+				C3137D1130B58FA5004493F7 /* NotificationSettingsStorage.swift in Sources */,
 				C387579B304EAA81008D3FFD /* NotificationsPresenter.swift in Sources */,
 				C33F22BD2F83F48C00EF2A81 /* UILabel+Utils.swift in Sources */,
 				C3AE55E62FD879A5007A5E41 /* UIScrollView+Utils.swift in Sources */,
@@ -1187,6 +1252,7 @@
 				C3447291301A5F830034F2FA /* CounterView.swift in Sources */,
 				C3CF26F02F7929C00008718D /* CoverViewController.swift in Sources */,
 				C38757973041E673008D3FFD /* ImplementedStepViewController.swift in Sources */,
+				C397FA6030B01D5600EF6BF0 /* AchievementsViewController.swift in Sources */,
 				C3BEABB22F9A39C300359CB6 /* TemplateViewController.swift in Sources */,
 				C33F22A82F82376B00EF2A81 /* UIImage+Utils.swift in Sources */,
 				C37BB7463005612F006BE7EA /* Helpers.swift in Sources */,
@@ -1232,7 +1298,7 @@
 				CODE_SIGN_ENTITLEMENTS = Vistalio/Vistalio.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 34;
 				DEVELOPMENT_TEAM = K3TB65CDP6;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Vistalio/Info.plist;
@@ -1269,7 +1335,7 @@
 				CODE_SIGN_ENTITLEMENTS = Vistalio/Vistalio.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 34;
 				DEVELOPMENT_TEAM = K3TB65CDP6;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Vistalio/Info.plist;

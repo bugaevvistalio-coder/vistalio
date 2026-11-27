@@ -15,4 +15,5 @@ extension Notification.Name {
     static let noteUpdated = Notification.Name("noteAdded")
     static let recommendedStepsUpdated = Notification.Name("recommendedStepsUpdated")
     static let notificationsUpdated = Notification.Name("notificationsUpdated")
+    static let achievementUpdated = Notification.Name("achievementUpdated")
 }

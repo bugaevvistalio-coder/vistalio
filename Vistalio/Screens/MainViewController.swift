@@ -48,7 +48,7 @@ class MainViewController: UIViewController {
     
     private func buildControllers() {
         let storyboards = ["MyDay", "Missions", "Map", "Me"]
-        let ids = ["MyDayTabNC", "MissionsTabNC", "MapTabNC", "MeTabVC"]
+        let ids = ["MyDayTabNC", "MissionsTabNC", "MapTabNC", "MeTabNC"]
         for i in 0..<4 {
             let sb = UIStoryboard(name: storyboards[i], bundle: nil)
             let vc = sb.instantiateViewController(withIdentifier: ids[i])
@@ -105,6 +105,10 @@ class MainViewController: UIViewController {
     
     func addNotification(text: String, secondaryText: String? = nil, mission: Mission? = nil, onTapped: (() -> ())? = nil) {
         notificationsStackView.addNotification(text: text, secondaryText: secondaryText, mission: mission, onTapped: onTapped)
+    }
+    
+    func addNotification(text: String, secondaryText: String? = nil, image: UIImage, onTapped: (() -> ())? = nil) {
+        notificationsStackView.addNotification(text: text, secondaryText: secondaryText, image: image, onTapped: onTapped)
     }
 }
 

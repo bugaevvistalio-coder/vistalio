@@ -1,152 +1,244 @@
     [
-      {
-        "id": 1,
-        "title": "К вершинам",
-        "subtitle": "Познакомьтесь с приложением",
-        "image": "to_the_peaks"
-      },
-      {
-        "id": 2,
-        "title": "Поехали!",
-        "subtitle": "Создайте первую миссию",
-        "image": "lets_go"
-      },
-      {
-        "id": 3,
-        "title": "Начну с понедельника",
-        "subtitle": "Выполняйте шаги 7 дней подряд",
-        "image": "start_on_monday"
-      },
-      {
-        "id": 4,
-        "title": "Я вижу",
-        "subtitle": "Создайте 5 заметок с фото или видео",
-        "image": "i_see"
-      },
-      {
-        "id": 5,
-        "title": "Я пишу",
-        "subtitle": "Напишите что-то в 5-ти заметках",
-        "image": "i_write"
-      },
-      {
-        "id": 6,
-        "title": "Я чувствую",
-        "subtitle": "Добавьте эмоции к 5-ти заметкам",
-        "image": "i_feel"
-      },
-      {
-        "id": 7,
-        "title": "Я здесь",
-        "subtitle": "Добавьте места к 5-ти заметкам",
-        "image": "i_am_here"
-      },
-      {
-        "id": 8,
-        "title": "Достигатор",
-        "subtitle": "Выполните 5 шагов в Доход X2",
-        "image": "achiever"
-      },
-      {
-        "id": 9,
-        "title": "Беги, Форрест",
-        "subtitle": "Выполните 5 шагов в Подготовься к марафону",
-        "image": "run_forrest"
-      },
-      {
-        "id": 10,
-        "title": "Спокойной ночи",
-        "subtitle": "Выполните 5 шагов в Здоровый сон по правилу 10-3-2-1-0",
-        "image": "good_night"
-      },
-      {
-        "id": 11,
-        "title": "Гроза стеснения",
-        "subtitle": "Выполните 5 шагов в Съемки на камеру 7 дней x 60 секунд",
-        "image": "shyness_storm"
-      },
-      {
-        "id": 12,
-        "title": "Просто добавь воды",
-        "subtitle": "Выполните 5 шагов в Пить больше воды",
-        "image": "just_add_water"
-      },
-      {
-        "id": 13,
-        "title": "Завтрак чемпиона",
-        "subtitle": "Выполните 5 шагов в 8 дней еды без ультра-обработки",
-        "image": "champion_breakfast"
-      },
-      {
-        "id": 14,
-        "title": "Под подушкой",
-        "subtitle": "Выполните 5 шагов в Создать подушку безопасности",
-        "image": "under_pillow"
-      },
-      {
-        "id": 15,
-        "title": "Стратег",
-        "subtitle": "Выполните 5 шагов в Пора в отпуск",
-        "image": "strategist"
-      },
-      {
-        "id": 16,
-        "title": "Дорогой дневник...",
-        "subtitle": "Выполните 5 шагов в Дневник эмоций",
-        "image": "dear_diary"
-      },
-      {
-        "id": 17,
-        "title": "РелаксFM",
-        "subtitle": "Выполните 5 шагов в День для себя",
-        "image": "relax_fm"
-      },
-      {
-        "id": 18,
-        "title": "В ресурсе",
-        "subtitle": "Выполните 5 шагов в Момент медитации",
-        "image": "in_resource"
-      },
-      {
-        "id": 19,
-        "title": "Всё хорошо, но...",
-        "subtitle": "Выполните 5 шагов в Мои рецензии",
-        "image": "all_good_but"
-      },
-      {
-        "id": 20,
-        "title": "Спасибо",
-        "subtitle": "Выполните 3 шага в Записка благодарности",
-        "image": "thank_you"
-      },
-      {
-        "id": 21,
-        "title": "Детектив",
-        "subtitle": "Выполните 5 шагов в Квест «Заражение»",
-        "image": "detective"
-      },
-      {
-        "id": 22,
-        "title": "Мармеладно",
-        "subtitle": "Выполните 5 шагов в Рецепты Мармеладной бабушки",
-        "image": "marmalade"
-      },
-      {
-        "id": 23,
-        "title": "London calling",
-        "subtitle": "Выполните 5 шагов в Английский язык — вместе",
-        "image": "london_calling"
-      },
-      {
-        "id": 24,
-        "title": "Селебрити",
-        "subtitle": "Выполните 5 шагов в Лайки за луки",
-        "image": "celebrity"
-      },
-      {
-        "id": 25,
-        "title": "Till the end",
-        "subtitle": "Завершите миссию Английский язык — вместе",
-        "image": "till_the_end"
-      }
+        {
+            "id": 1,
+            "title": "К вершинам",
+            "subtitle": "Познакомьтесь с приложением",
+            "image": "to_the_peaks",
+            "action": "onboarding",
+            "sortOrder": 1
+        },
+        {
+            "id": 2,
+            "title": "Поехали!",
+            "subtitle": "Создайте первую миссию",
+            "image": "lets_go",
+            "action": "createMission",
+            "sortOrder": 2
+        },
+        {
+            "id": 3,
+            "title": "Начну с понедельника",
+            "subtitle": "Выполняйте шаги 7 дней подряд",
+            "image": "start_on_monday",
+            "count": 7,
+            "action": "stepDays",
+            "sortOrder": 3
+        },
+        {
+            "id": 4,
+            "title": "Я вижу",
+            "subtitle": "Создайте 5 заметок с фото или видео",
+            "image": "i_see",
+            "count": 5,
+            "action": "media",
+            "sortOrder": 4
+        },
+        {
+            "id": 5,
+            "title": "Я пишу",
+            "subtitle": "Напишите что-то в 5-ти заметках",
+            "image": "i_write",
+            "count": 5,
+            "action": "write",
+            "sortOrder": 5
+        },
+        {
+            "id": 6,
+            "title": "Я чувствую",
+            "subtitle": "Добавьте эмоции к 5-ти заметкам",
+            "image": "i_feel",
+            "count": 5,
+            "action": "emotion",
+            "sortOrder": 6
+        },
+        {
+            "id": 7,
+            "title": "Я здесь",
+            "subtitle": "Добавьте места к 5-ти заметкам",
+            "image": "i_am_here",
+            "count": 5,
+            "action": "location",
+            "sortOrder": 7
+        },
+        {
+            "id": 8,
+            "title": "Спасибо",
+            "subtitle": "Выполните 3 шага в Записка благодарности",
+            "image": "thank_you",
+            "templateId": 1,
+            "count": 3,
+            "action": "implementStep",
+            "sortOrder": 8
+        },
+        {
+            "id": 9,
+            "title": "Детектив",
+            "subtitle": "Выполните 5 шагов в Квест «Заражение»",
+            "image": "detective",
+            "templateId": 2,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 9
+        },
+        {
+            "id": 10,
+            "title": "London calling",
+            "subtitle": "Выполните 5 шагов в Английский язык — вместе",
+            "image": "london_calling",
+            "templateId": 3,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 10
+        },
+        {
+            "id": 11,
+            "title": "Till the end",
+            "subtitle": "Завершите миссию Английский язык — вместе",
+            "image": "till_the_end",
+            "templateId": 3,
+            "action": "finish",
+            "sortOrder": 11
+        },
+        {
+            "id": 12,
+            "title": "Мармеладно",
+            "subtitle": "Выполните 5 шагов в Рецепты Мармеладной бабушки",
+            "image": "marmalade",
+            "templateId": 4,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 12
+        },
+        {
+            "id": 13,
+            "title": "Селебрити",
+            "subtitle": "Выполните 5 шагов в Комплименты за луки",
+            "image": "celebrity",
+            "templateId": 5,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 13
+        },
+        {
+            "id": 14,
+            "title": "Достигатор",
+            "subtitle": "Выполните 5 шагов в Доход X2",
+            "image": "achiever",
+            "templateId": 6,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 14
+        },
+        {
+            "id": 15,
+            "title": "Беги, Форрест",
+            "subtitle": "Выполните 5 шагов в Подготовься к марафону",
+            "image": "run_forrest",
+            "templateId": 7,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 15
+        },
+        {
+            "id": 16,
+            "title": "Спокойной ночи",
+            "subtitle": "Выполните 5 шагов в Здоровый сон по правилу 10-3-2-1-0",
+            "image": "good_night",
+            "templateId": 8,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 16
+        },
+        {
+            "id": 17,
+            "title": "Гроза стеснения",
+            "subtitle": "Выполните 5 шагов в Съемки на камеру 7 дней x 60 секунд",
+            "image": "shyness_storm",
+            "templateId": 9,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 17
+        },
+        {
+            "id": 18,
+            "title": "Просто добавь воды",
+            "subtitle": "Выполните 5 шагов в Пить больше воды",
+            "image": "just_add_water",
+            "templateId": 10,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 18
+        },
+        {
+            "id": 19,
+            "title": "Завтрак чемпиона",
+            "subtitle": "Выполните 5 шагов в 8 дней еды без ультра-обработки",
+            "image": "champion_breakfast",
+            "templateId": 11,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 19
+        },
+        {
+            "id": 20,
+            "title": "Под подушкой",
+            "subtitle": "Выполните 5 шагов в Создать подушку безопасности",
+            "image": "under_pillow",
+            "templateId": 12,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 20
+        },
+        {
+            "id": 21,
+            "title": "Стратег",
+            "subtitle": "Выполните 5 шагов в Безопасный отпуск",
+            "image": "strategist",
+            "templateId": 13,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 21
+        },
+        {
+            "id": 22,
+            "title": "Дорогой дневник...",
+            "subtitle": "Выполните 5 шагов в Дневник эмоций",
+            "image": "dear_diary",
+            "templateId": 14,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 22
+        },
+        {
+            "id": 23,
+            "title": "РелаксFM",
+            "subtitle": "Выполните 5 шагов в День для себя",
+            "image": "relax_fm",
+            "templateId": 15,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 23
+        },
+        {
+            "id": 24,
+            "title": "В ресурсе",
+            "subtitle": "Выполните 5 шагов в Медитация без медитации",
+            "image": "in_resource",
+            "templateId": 16,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 24
+        },
+        {
+            "id": 25,
+            "title": "Всё хорошо, но...",
+            "subtitle": "Выполните 5 шагов в Мои рецензии",
+            "image": "all_good_but",
+            "templateId": 17,
+            "count": 5,
+            "action": "implementStep",
+            "sortOrder": 25
+        }
     ]
+
+

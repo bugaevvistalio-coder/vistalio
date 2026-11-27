@@ -9,14 +9,15 @@ import Foundation
 import CoreData
 
 enum AppNotificationType: String {
-case newSteps
+    case newSteps
+    case achievement
 }
 
 @objc(AppNotification)
 public class AppNotification: NSManagedObject {
     
     @discardableResult
-    class func create(context: NSManagedObjectContext, title: String, text: String, isRead: Bool, mission: Mission?, type: AppNotificationType) -> AppNotification? {
+    class func create(context: NSManagedObjectContext, title: String, text: String, isRead: Bool, mission: Mission? = nil, achievement: UserAchievement? = nil, type: AppNotificationType) -> AppNotification? {
         
         guard let entityDescription = NSEntityDescription.entity(forEntityName: "AppNotification", in: context) else { return nil }
         
@@ -27,6 +28,7 @@ public class AppNotification: NSManagedObject {
         n.date = Date()
         n.notificationType = type.rawValue
         n.mission = mission
+        n.achievement = achievement
         return n
     }
 }
@@ -44,4 +46,5 @@ extension AppNotification {
     @NSManaged public var notificationType: String
     
     @NSManaged public var mission: Mission?
+    @NSManaged public var achievement: UserAchievement?
 }

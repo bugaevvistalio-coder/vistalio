@@ -117,7 +117,8 @@ class MyDayViewController: UIViewController {
     }
     
     private func updateBellBadge() {
-        let hasUnread = allMissions.filter { $0.archivedAt == nil }.flatMap { $0.notifications?.allObjects ?? [] }.map { $0 as! AppNotification }.contains { !$0.isRead }
+        let notifications = MissionsHolder.shared.getNotifications()
+        let hasUnread = notifications.contains { !$0.isRead }
         bellBadge.isHidden = !hasUnread
     }
     
