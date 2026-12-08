@@ -14,6 +14,10 @@
                 <outlet property="bgView" destination="mXT-eT-AGl" id="ud3-p5-STt"/>
                 <outlet property="borderView" destination="DjS-WT-lOn" id="8bC-ZD-Paf"/>
                 <outlet property="emotionImageView" destination="U7r-SD-1yh" id="WvP-wq-0yt"/>
+                <outlet property="imageLeading" destination="DBk-BK-NXZ" id="17t-ET-yZf"/>
+                <outlet property="imageTrailing" destination="mgo-Tt-HXH" id="FBc-HK-cfx"/>
+                <outlet property="imageWidth" destination="ek3-Sn-Plx" id="Bms-nC-e95"/>
+                <outlet property="labelTrailing" destination="OR5-t8-uRn" id="rxO-Fn-wOz"/>
                 <outlet property="nameLabel" destination="Bcd-Eu-g5e" id="0Ct-TB-Ria"/>
                 <outlet property="outerView" destination="xb6-lC-fvO" id="b1F-rt-f2n"/>
             </connections>
@@ -44,7 +48,7 @@
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="U7r-SD-1yh">
                                     <rect key="frame" x="4" y="33" width="20" height="20"/>
                                     <constraints>
-                                        <constraint firstAttribute="height" constant="20" id="d11-qu-5iV"/>
+                                        <constraint firstAttribute="width" secondItem="U7r-SD-1yh" secondAttribute="height" multiplier="1:1" id="CC3-yN-qRr"/>
                                         <constraint firstAttribute="width" constant="20" id="ek3-Sn-Plx"/>
                                     </constraints>
                                 </imageView>

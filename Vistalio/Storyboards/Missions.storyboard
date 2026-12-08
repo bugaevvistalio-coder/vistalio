@@ -360,7 +360,7 @@
                                                                                         <rect key="frame" x="1" y="1" width="122" height="26"/>
                                                                                         <subviews>
                                                                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="P5H-W1-iFz">
-                                                                                                <rect key="frame" x="4" y="4" width="20" height="20"/>
+                                                                                                <rect key="frame" x="4" y="3" width="20" height="20"/>
                                                                                                 <constraints>
                                                                                                     <constraint firstAttribute="height" constant="20" id="jXk-Yi-ygZ"/>
                                                                                                     <constraint firstAttribute="width" constant="20" id="kzX-nP-Hg5"/>
@@ -376,7 +376,7 @@
                                                                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                                         <constraints>
                                                                                             <constraint firstAttribute="trailing" secondItem="ooF-8w-PbZ" secondAttribute="trailing" constant="8" id="8I7-Wy-jfr"/>
-                                                                                            <constraint firstItem="P5H-W1-iFz" firstAttribute="top" secondItem="bgZ-Fv-rR7" secondAttribute="top" constant="4" id="Jko-eV-sv4"/>
+                                                                                            <constraint firstItem="P5H-W1-iFz" firstAttribute="centerY" secondItem="bgZ-Fv-rR7" secondAttribute="centerY" id="OZU-m2-vOY"/>
                                                                                             <constraint firstItem="ooF-8w-PbZ" firstAttribute="leading" secondItem="P5H-W1-iFz" secondAttribute="trailing" constant="6" id="mNR-7i-cdP"/>
                                                                                             <constraint firstItem="P5H-W1-iFz" firstAttribute="leading" secondItem="bgZ-Fv-rR7" secondAttribute="leading" constant="4" id="r6M-7s-Qzp"/>
                                                                                             <constraint firstItem="ooF-8w-PbZ" firstAttribute="centerY" secondItem="bgZ-Fv-rR7" secondAttribute="centerY" id="yg0-Mw-pip"/>

@@ -184,7 +184,10 @@ extension StepsBlock {
                     sortOrder += 1
                 }
                 if let time = $0.formattedTime {
-                    $0.scheduleDailyNotifications(time: time)
+                    let step = $0
+                    RunLoop.current.perform {
+                        step.scheduleDailyNotifications(time: time)
+                    }
                 }
             }
         }
@@ -201,14 +204,16 @@ extension StepsBlock {
         if nextAppears == NextBlockAppearRule.respectPeriod.rawValue {
             let nextBlockDate = Calendar.current.date(byAdding: blocksTimeUnit, value: Int(periodDays), to: recommendedAt!)!
             if nextBlockDate <= Date() {
-                if let next = unlockNextBlock(date: nextBlockDate) {
-                    if NotificationSettingsStorage.filters.newStepsAndMissions {
-                        addNotification(title: next.notificationTitle ?? mission.name ?? "", body: next.notificationBody ?? "Открылись новые шаги", notificationId: UUID().uuidString)
+                RunLoop.current.perform { [unowned self] in
+                    if let next = unlockNextBlock(date: nextBlockDate) {
+                        if NotificationSettingsStorage.filters.newStepsAndMissions {
+                            addNotification(title: next.notificationTitle ?? mission.name ?? "", body: next.notificationBody ?? "Открылись новые шаги", notificationId: UUID().uuidString)
+                        }
                     }
                 }
             } else {
                 checkPeriod = true
-                DispatchQueue.main.async { [weak self] in
+                RunLoop.current.perform { [weak self] in
                     self?.scheduleAppearNotification()
                 }
             }
@@ -223,12 +228,14 @@ extension StepsBlock {
 
         let nextBlock = nextBlock
         var nextStep: MissionStep?
+        var implementedCount = 0
         
         CoreDataStack.shared.performAndWait { context in
             locked = true
             steps?.allObjects.forEach {
                 let step = $0 as! MissionStep
                 ImplementedStep.create(context: context, step: step, date: Date())
+                implementedCount += 1
             }
             
             if let nextBlock = nextBlock, nextBlock.recommendedAt == nil {
@@ -245,6 +252,7 @@ extension StepsBlock {
         }
         
         AchievementsHolder.shared.onStepImplemented(mission: mission)
+        NotificationCenter.default.post(name: .stepImplemented, object: implementedCount)
         
         NotificationCenter.default.post(name: .stepUpdated, object: nil)
         return nextStep
@@ -1255,7 +1263,8 @@ extension ImplementedStep {
         
         let item =  ImplementedStep(entity: entityDescription, insertInto: context)
         item.date = date.toDateString
-        item.actionDate = Date()
+        let randomNumber = Int.random(in: 0..<100)
+        item.actionDate = Date().addingTimeInterval(TimeInterval(-randomNumber*24*60*60))
         item.step = step
         
         return item

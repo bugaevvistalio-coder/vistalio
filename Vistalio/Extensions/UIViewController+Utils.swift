@@ -335,11 +335,14 @@ extension UIViewController {
     
     private func switchImplemented(_ step: MissionStep, date: Date, implementedStep: ImplementedStep?, onSwitched: (Bool) -> ()) {
         var checked = false
+        var implementedCount = 0
         CoreDataStack.shared.performAndWait { context in
             if let implemented = implementedStep {
                 context.delete(implemented)
+                implementedCount = -1
             } else {
                 let implemented = ImplementedStep.create(context: context, step: step, date: date)!
+                implementedCount = 1
                 checked = true
                 if step.block.mission.templateId > 0 {
                     step.onImplemented(implementedStep: implemented)
@@ -350,6 +353,7 @@ extension UIViewController {
             }
         }
         onSwitched(checked)
+        NotificationCenter.default.post(name: .stepImplemented, object: implementedCount)
     }
     
     func showMenu(items: [MenuItemData], menuUnderlayControl: UIControl, anchorRect: CGRect, image: UIImage, hMargin: CGFloat) {

@@ -99,6 +99,13 @@
 		C3502359302F6029008DA96C /* WeeklyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3502358302F6024008DA96C /* WeeklyView.swift */; };
 		C350235B302F61F3008DA96C /* WeekViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C350235A302F61F0008DA96C /* WeekViewCell.swift */; };
 		C350235D302F61FA008DA96C /* WeekViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = C350235C302F61FA008DA96C /* WeekViewCell.xib */; };
+		C3523BF130BA23F9006FBC34 /* EmotionPieChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3523BF030BA23F7006FBC34 /* EmotionPieChartView.swift */; };
+		C3523BF330C1DB2B006FBC34 /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3523BF230C1DB28006FBC34 /* Utils.swift */; };
+		C3523BF530C2D1FA006FBC34 /* MissionStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3523BF430C2D1F6006FBC34 /* MissionStatsView.swift */; };
+		C3523BF730C30639006FBC34 /* StatsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3523BF630C30634006FBC34 /* StatsProvider.swift */; };
+		C3523BF930C5A1D5006FBC34 /* StepsBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3523BF830C5A1CF006FBC34 /* StepsBar.swift */; };
+		C3523BFB30C5A1F4006FBC34 /* StepsBar.xib in Resources */ = {isa = PBXBuildFile; fileRef = C3523BFA30C5A1F4006FBC34 /* StepsBar.xib */; };
+		C3523BFE30C68118006FBC34 /* StepStatsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3523BFD30C68115006FBC34 /* StepStatsCell.swift */; };
 		C35911D52F9F6C780015FDE6 /* UIStackView+Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = C35911D42F9F6C740015FDE6 /* UIStackView+Utils.swift */; };
 		C35911D72F9F81750015FDE6 /* zombi_audio.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = C35911D62F9F81750015FDE6 /* zombi_audio.mp3 */; };
 		C365DF7C309C440900D1E369 /* LocationProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C365DF7B309C440500D1E369 /* LocationProvider.swift */; };
@@ -302,6 +309,13 @@
 		C3502358302F6024008DA96C /* WeeklyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyView.swift; sourceTree = "<group>"; };
 		C350235A302F61F0008DA96C /* WeekViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekViewCell.swift; sourceTree = "<group>"; };
 		C350235C302F61FA008DA96C /* WeekViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = WeekViewCell.xib; sourceTree = "<group>"; };
+		C3523BF030BA23F7006FBC34 /* EmotionPieChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmotionPieChartView.swift; sourceTree = "<group>"; };
+		C3523BF230C1DB28006FBC34 /* Utils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
+		C3523BF430C2D1F6006FBC34 /* MissionStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionStatsView.swift; sourceTree = "<group>"; };
+		C3523BF630C30634006FBC34 /* StatsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsProvider.swift; sourceTree = "<group>"; };
+		C3523BF830C5A1CF006FBC34 /* StepsBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepsBar.swift; sourceTree = "<group>"; };
+		C3523BFA30C5A1F4006FBC34 /* StepsBar.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = StepsBar.xib; sourceTree = "<group>"; };
+		C3523BFD30C68115006FBC34 /* StepStatsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepStatsCell.swift; sourceTree = "<group>"; };
 		C35911D42F9F6C740015FDE6 /* UIStackView+Utils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIStackView+Utils.swift"; sourceTree = "<group>"; };
 		C35911D62F9F81750015FDE6 /* zombi_audio.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = zombi_audio.mp3; sourceTree = "<group>"; };
 		C365DF7B309C440500D1E369 /* LocationProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationProvider.swift; sourceTree = "<group>"; };
@@ -480,6 +494,7 @@
 				C3502351302E301B008DA96C /* MediaHolder.swift */,
 				C33F22A92F8238C100EF2A81 /* MissionsHolder.swift */,
 				C3413E4F30ADBA5700F5F5C7 /* AchievementsHolder.swift */,
+				C3523BF630C30634006FBC34 /* StatsProvider.swift */,
 				C33F22922F80104100EF2A81 /* Vistalio.xcdatamodeld */,
 			);
 			path = Data;
@@ -518,6 +533,7 @@
 				C3413E4130AB2A6800F5F5C7 /* AudioWaveformExtractor.swift */,
 				C3137D0A30B55CAC004493F7 /* EmailSender.swift */,
 				C3137D1030B58F9E004493F7 /* NotificationSettingsStorage.swift */,
+				C3523BF230C1DB28006FBC34 /* Utils.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -571,6 +587,7 @@
 				C3413E5230AF056800F5F5C7 /* MeViewController.swift */,
 				C3137D0D30B56048004493F7 /* Achievements */,
 				C3137D0C30B5603F004493F7 /* Settings */,
+				C3523BFC30C680F8006FBC34 /* Cells */,
 			);
 			path = Me;
 			sourceTree = "<group>";
@@ -585,6 +602,8 @@
 				C3447290301A5F810034F2FA /* CounterView.swift */,
 				C37BB733300157C7006BE7EA /* EmotionCircleView.xib */,
 				C37BB73530015C18006BE7EA /* EmotionCircleView.swift */,
+				C3523BF030BA23F7006FBC34 /* EmotionPieChartView.swift */,
+				C3523BF430C2D1F6006FBC34 /* MissionStatsView.swift */,
 			);
 			path = Emotions;
 			sourceTree = "<group>";
@@ -607,6 +626,8 @@
 				C350234F302DBD7A008DA96C /* RingProgressView.swift */,
 				C346659C2F783741008648C8 /* RoundedControls.swift */,
 				C33F22B32F82CE9800EF2A81 /* SegmentedControl */,
+				C3523BFA30C5A1F4006FBC34 /* StepsBar.xib */,
+				C3523BF830C5A1CF006FBC34 /* StepsBar.swift */,
 				C346659D2F783741008648C8 /* StyledControls.swift */,
 				C3D542592F91F61E0093D819 /* TooltipView.xib */,
 				C3D542572F91F5F90093D819 /* TooltipView.swift */,
@@ -710,6 +731,14 @@
 				C350235A302F61F0008DA96C /* WeekViewCell.swift */,
 			);
 			path = WeeklyView;
+			sourceTree = "<group>";
+		};
+		C3523BFC30C680F8006FBC34 /* Cells */ = {
+			isa = PBXGroup;
+			children = (
+				C3523BFD30C68115006FBC34 /* StepStatsCell.swift */,
+			);
+			path = Cells;
 			sourceTree = "<group>";
 		};
 		C365DF8230A1953300D1E369 /* Cells */ = {
@@ -1005,6 +1034,7 @@
 				C3502357302F5E85008DA96C /* WeeklyView.xib in Resources */,
 				C3447295301B5ECE0034F2FA /* NoteBiggerPhotoCell.xib in Resources */,
 				C3BEABB82F9BB03500359CB6 /* mission_3.json in Resources */,
+				C3523BFB30C5A1F4006FBC34 /* StepsBar.xib in Resources */,
 				C3D5425A2F91F61E0093D819 /* TooltipView.xib in Resources */,
 				C3CABD662FF5B0EC0067CA73 /* AddNoteView.xib in Resources */,
 				C350235D302F61FA008DA96C /* WeekViewCell.xib in Resources */,
@@ -1147,6 +1177,7 @@
 				C3137D0930B55A25004493F7 /* SettingsViewController.swift in Sources */,
 				C3413E3C30A9E68800F5F5C7 /* RecordAudioViewController.swift in Sources */,
 				C3413E3E30AA1C8300F5F5C7 /* AudioRecorder.swift in Sources */,
+				C3523BF330C1DB2B006FBC34 /* Utils.swift in Sources */,
 				C33F22A62F80251F00EF2A81 /* SelectActionViewController.swift in Sources */,
 				C33F22CA2F84C8B400EF2A81 /* MenuView.swift in Sources */,
 				C34665C02F783741008648C8 /* GrowingTextView.swift in Sources */,
@@ -1179,10 +1210,12 @@
 				C37BB73D3003F47A006BE7EA /* EmotionsPanelViewController.swift in Sources */,
 				C3AE55C52FD09D12007A5E41 /* CreateStepViewController.swift in Sources */,
 				C365DF8830A4C46D00D1E369 /* Map.swift in Sources */,
+				C3523BF730C30639006FBC34 /* StatsProvider.swift in Sources */,
 				C33F22C42F84C75300EF2A81 /* MenuItemView.swift in Sources */,
 				C3CABD6A2FF7D8920067CA73 /* SelectDateViewController.swift in Sources */,
 				C3CABD732FF9708C0067CA73 /* MissionEmotion.swift in Sources */,
 				C3F47EC82F9FCAB300F17AC8 /* MissionNote.swift in Sources */,
+				C3523BF530C2D1FA006FBC34 /* MissionStatsView.swift in Sources */,
 				C3B13FA13032BD25000FADD1 /* UITextView+Utils.swift in Sources */,
 				C30C868A303DFA7300297A4D /* MapViewController.swift in Sources */,
 				C333212830514E9E00230DCB /* NotificationsViewController.swift in Sources */,
@@ -1251,7 +1284,9 @@
 				C365DF8130A18CF000D1E369 /* AddressViewController.swift in Sources */,
 				C3447291301A5F830034F2FA /* CounterView.swift in Sources */,
 				C3CF26F02F7929C00008718D /* CoverViewController.swift in Sources */,
+				C3523BF130BA23F9006FBC34 /* EmotionPieChartView.swift in Sources */,
 				C38757973041E673008D3FFD /* ImplementedStepViewController.swift in Sources */,
+				C3523BF930C5A1D5006FBC34 /* StepsBar.swift in Sources */,
 				C397FA6030B01D5600EF6BF0 /* AchievementsViewController.swift in Sources */,
 				C3BEABB22F9A39C300359CB6 /* TemplateViewController.swift in Sources */,
 				C33F22A82F82376B00EF2A81 /* UIImage+Utils.swift in Sources */,
@@ -1262,6 +1297,7 @@
 				C3BEABB02F9A38ED00359CB6 /* TemplateHeaderCell.swift in Sources */,
 				C31593C6303222F300E2D18E /* NoteViewController.swift in Sources */,
 				C33F22B72F83893E00EF2A81 /* UIColor+Utils.swift in Sources */,
+				C3523BFE30C68118006FBC34 /* StepStatsCell.swift in Sources */,
 				C365DF8A30A5D27B00D1E369 /* PlaceViewController.swift in Sources */,
 				C3CABD6F2FF844430067CA73 /* SelectEmotionCell.swift in Sources */,
 			);
