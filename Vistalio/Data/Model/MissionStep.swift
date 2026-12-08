@@ -1263,8 +1263,7 @@ extension ImplementedStep {
         
         let item =  ImplementedStep(entity: entityDescription, insertInto: context)
         item.date = date.toDateString
-        let randomNumber = Int.random(in: 0..<100)
-        item.actionDate = Date().addingTimeInterval(TimeInterval(-randomNumber*24*60*60))
+        item.actionDate = Date()
         item.step = step
         
         return item
